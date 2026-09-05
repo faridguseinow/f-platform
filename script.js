@@ -69,18 +69,26 @@ document.addEventListener('DOMContentLoaded', () => {
   const closeMenu = () => {
     if (!header || !menuToggle) return;
     header.classList.remove('menu-open');
+    document.body.classList.remove('mobile-menu-open');
     menuToggle.setAttribute('aria-expanded', 'false');
+    if (mobilePanel) mobilePanel.setAttribute('aria-hidden', 'true');
   };
 
   if (header && menuToggle && mobilePanel) {
+    mobilePanel.setAttribute('aria-hidden', 'true');
     menuToggle.addEventListener('click', () => {
       const isOpen = header.classList.toggle('menu-open');
+      document.body.classList.toggle('mobile-menu-open', isOpen);
       menuToggle.setAttribute('aria-expanded', String(isOpen));
+      mobilePanel.setAttribute('aria-hidden', String(!isOpen));
     });
     mobilePanel.querySelectorAll('a').forEach((link) => link.addEventListener('click', closeMenu));
     document.addEventListener('keydown', (event) => {
       if (event.key === 'Escape') closeMenu();
     });
+    window.addEventListener('resize', () => {
+      if (window.innerWidth > 1024) closeMenu();
+    }, { passive: true });
   }
 
   document.querySelectorAll('a[href^="#"]').forEach((anchor) => {
