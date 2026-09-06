@@ -67,7 +67,7 @@
       <section class="hero">
         <div class="container hero-grid">
           <div class="hero-copy reveal">
-            <h1>Biznesinizi bir sistemdən idarə edin</h1>
+            <h1>Kiçik biznes üçün hər şey bir yerdə</h1>
             <p>Satış, sifariş, növbə, iş yerləri, anbar və maliyyə proseslərini vahid platformada birləşdirin.</p>
             <div class="hero-actions">
               <a class="btn btn-primary btn-large" href="#" data-external="demo">Demo versiya</a>
@@ -84,12 +84,12 @@
               </figure>
               <figure class="hero-slide" data-slide>
                 <!-- Replace with real Canva mockup: assets/mockups/hero-02.png -->
-                <img class="mockup-image" src="assets/mockups/hero-1.svg" alt="Freedom Platform sessiyalar mockup" width="920" height="620" loading="lazy">
+                <img class="mockup-image" src="assets/mockups/hero-2.svg" alt="Freedom Platform sessiyalar mockup" width="920" height="620" loading="lazy">
                 <figcaption>Canva mockup əlavə ediləcək</figcaption>
               </figure>
               <figure class="hero-slide" data-slide>
                 <!-- Replace with real Canva mockup: assets/mockups/hero-03.png -->
-                <img class="mockup-image" src="assets/mockups/hero-1.svg" alt="Freedom Platform maliyyə mockup" width="920" height="620" loading="lazy">
+                <img class="mockup-image" src="assets/mockups/hero-3.svg" alt="Freedom Platform maliyyə mockup" width="920" height="620" loading="lazy">
                 <figcaption>Canva mockup əlavə ediləcək</figcaption>
               </figure>
             </div>
@@ -128,15 +128,15 @@
 
           <div class="result-cards reveal">
             <article class="result-card">
-              <img src="assets/images/less-manual-work.jpg" alt="Komandanın iş proseslərini planlaşdırması" width="1200" height="800" loading="lazy">
+              <img src="assets/images/less-manual-work.svg" alt="Komandanın iş proseslərini planlaşdırması" width="1200" height="800" loading="lazy">
               <div><strong>Daha az əl işi</strong><p>Gündəlik hesablamaları və təkrarlanan prosesləri sistemləşdirin.</p></div>
             </article>
             <article class="result-card">
-              <img src="assets/images/more-control.jpg" alt="Biznes göstəricilərinin analitika paneli" width="1200" height="800" loading="lazy">
+              <img src="assets/images/finance.svg" alt="Biznes göstəricilərinin analitika paneli" width="1200" height="800" loading="lazy">
               <div><strong>Daha çox nəzarət</strong><p>Biznesinizin əsas əməliyyatlarını vahid sistemdən izləyin.</p></div>
             </article>
             <article class="result-card">
-              <img src="assets/images/transparent-finance.jpg" alt="Maliyyə hesabatları və hesablamalar" width="1200" height="800" loading="lazy">
+              <img src="assets/images/control.svg" alt="Maliyyə hesabatları və hesablamalar" width="1200" height="800" loading="lazy">
               <div><strong>Daha şəffaf maliyyə</strong><p>Gəlir və xərclərin biznes nəticəsinə təsirini daha aydın görün.</p></div>
             </article>
           </div>
@@ -150,12 +150,26 @@
             <p>Freedom Platform gündəlik iş proseslərini sürətli, aydın və rahat idarə etmək üçün hazırlanıb.</p>
           </div>
           <div class="showcase-tabs reveal" data-showcase>
+            <label class="showcase-select">
+              <span>Paneli seçin</span>
+              <select data-showcase-select aria-label="Baxmaq istədiyiniz paneli seçin">
+                <option value="dashboard">Əsas panel</option>
+                <option value="orders">Sifarişlər</option>
+                <option value="inventory">Anbar</option>
+                <option value="finance">Maliyyə</option>
+                <option value="cash">Kassa</option>
+                <option value="shifts">Növbələr</option>
+                <option value="users">İstifadəçilər</option>
+              </select>
+            </label>
             <div class="tab-list" role="tablist" aria-label="Platforma funksiyaları">
               <button class="tab-button active" type="button" role="tab" aria-selected="true" data-showcase-tab="dashboard">Əsas panel</button>
-              <button class="tab-button" type="button" role="tab" aria-selected="false" data-showcase-tab="sessions">Sessiyalar</button>
               <button class="tab-button" type="button" role="tab" aria-selected="false" data-showcase-tab="orders">Sifarişlər</button>
               <button class="tab-button" type="button" role="tab" aria-selected="false" data-showcase-tab="inventory">Anbar</button>
               <button class="tab-button" type="button" role="tab" aria-selected="false" data-showcase-tab="finance">Maliyyə</button>
+              <button class="tab-button" type="button" role="tab" aria-selected="false" data-showcase-tab="cash">Kassa</button>
+              <button class="tab-button" type="button" role="tab" aria-selected="false" data-showcase-tab="shifts">Növbələr</button>
+              <button class="tab-button" type="button" role="tab" aria-selected="false" data-showcase-tab="users">İstifadəçilər</button>
             </div>
             <div class="showcase-panel">
               <div class="showcase-copy">
@@ -163,8 +177,7 @@
                 <p data-showcase-text>Gündəlik satış, aktiv əməliyyatlar və əsas göstəricilər bir baxışda görünür.</p>
               </div>
               <figure class="showcase-image">
-                <!-- TODO: replace with real product screenshot: assets/screenshots/dashboard.png -->
-                <img data-showcase-image src="assets/screenshots/dashboard.png" alt="Freedom Platform əsas panel görüntüsü" width="1120" height="700" loading="lazy">
+                <img data-showcase-image src="assets/screenshots/employee_dashboard.png" alt="Freedom Platform əsas panel görüntüsü" width="1120" height="700" loading="lazy">
                 <figcaption data-showcase-placeholder>Məhsul görüntüsü əlavə ediləcək</figcaption>
               </figure>
             </div>

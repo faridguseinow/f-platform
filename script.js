@@ -14,7 +14,7 @@ const SHOWCASE = {
   dashboard: {
     title: 'Əsas panel',
     text: 'Gündəlik satış, aktiv əməliyyatlar və əsas göstəricilər bir baxışda görünür.',
-    image: 'assets/screenshots/dashboard.png',
+    image: 'assets/screenshots/employee_dashboard.png',
     alt: 'Freedom Platform əsas panel görüntüsü'
   },
   sessions: {
@@ -40,6 +40,48 @@ const SHOWCASE = {
     text: 'Gəlir, xərc və biznes nəticələrini daha aydın izləyin.',
     image: 'assets/screenshots/finance.png',
     alt: 'Freedom Platform maliyyə görüntüsü'
+  },
+  cash: {
+    title: 'Kassa',
+    text: 'Nağd və kart ödənişlərini, kassa qalığını və gündəlik hərəkətləri izləyin.',
+    image: 'assets/screenshots/cash.png',
+    alt: 'Freedom Platform kassa görüntüsü'
+  },
+  shifts: {
+    title: 'Növbələr',
+    text: 'İşçi növbələrinin açılışını, bağlanışını və nəticələrini nəzarətdə saxlayın.',
+    image: 'assets/screenshots/shifts.png',
+    alt: 'Freedom Platform növbələr görüntüsü'
+  },
+  workplaces: {
+    title: 'İş yerləri',
+    text: 'Masa, oyun zonası, VIP otaq və digər iş sahələrinin statusunu real vaxtda görün.',
+    image: 'assets/screenshots/workplaces.png',
+    alt: 'Freedom Platform iş yerləri görüntüsü'
+  },
+  products: {
+    title: 'Məhsullar',
+    text: 'Məhsul, xidmət, qiymət və satış məlumatlarını vahid kataloqda idarə edin.',
+    image: 'assets/screenshots/products.png',
+    alt: 'Freedom Platform məhsullar görüntüsü'
+  },
+  customers: {
+    title: 'Müştərilər',
+    text: 'Müştəri profillərini, ziyarət tarixçəsini və loyallıq məlumatlarını bir yerdə saxlayın.',
+    image: 'assets/screenshots/customers.png',
+    alt: 'Freedom Platform müştərilər görüntüsü'
+  },
+  reports: {
+    title: 'Hesabatlar',
+    text: 'Satış, sessiya, anbar və maliyyə göstəricilərini aydın hesabatlarda müqayisə edin.',
+    image: 'assets/screenshots/reports.png',
+    alt: 'Freedom Platform hesabatlar görüntüsü'
+  },
+  users: {
+    title: 'İstifadəçilər',
+    text: 'Komanda üzvləri üçün rollar, girişlər və səlahiyyət səviyyələri təyin edin.',
+    image: 'assets/screenshots/users.png',
+    alt: 'Freedom Platform istifadəçilər görüntüsü'
   }
 };
 
@@ -190,6 +232,7 @@ document.addEventListener('DOMContentLoaded', () => {
   // ========================================
   document.querySelectorAll('[data-showcase]').forEach((showcase) => {
     const buttons = showcase.querySelectorAll('[data-showcase-tab]');
+    const select = showcase.querySelector('[data-showcase-select]');
     const title = showcase.querySelector('[data-showcase-title]');
     const text = showcase.querySelector('[data-showcase-text]');
     const image = showcase.querySelector('[data-showcase-image]');
@@ -199,28 +242,32 @@ document.addEventListener('DOMContentLoaded', () => {
     image.addEventListener('load', () => imageBox.classList.remove('is-missing'));
     if (image.complete && image.naturalWidth === 0) imageBox.classList.add('is-missing');
 
-    buttons.forEach((button) => {
-      button.addEventListener('click', () => {
-        const data = SHOWCASE[button.dataset.showcaseTab];
-        if (!data) return;
+    const showPanel = (key) => {
+      const data = SHOWCASE[key];
+      if (!data) return;
 
-        buttons.forEach((item) => {
-          item.classList.remove('active');
-          item.setAttribute('aria-selected', 'false');
-        });
-        button.classList.add('active');
-        button.setAttribute('aria-selected', 'true');
-
-        imageBox.classList.add('fading');
-        window.setTimeout(() => {
-          title.textContent = data.title;
-          text.textContent = data.text;
-          image.alt = data.alt;
-          image.src = data.image;
-          imageBox.classList.remove('fading');
-        }, 160);
+      buttons.forEach((item) => {
+        const isActive = item.dataset.showcaseTab === key;
+        item.classList.toggle('active', isActive);
+        item.setAttribute('aria-selected', String(isActive));
       });
+      if (select) select.value = key;
+
+      imageBox.classList.add('fading');
+      window.setTimeout(() => {
+        title.textContent = data.title;
+        text.textContent = data.text;
+        image.alt = data.alt;
+        imageBox.classList.remove('is-missing');
+        image.src = data.image;
+        imageBox.classList.remove('fading');
+      }, 160);
+    };
+
+    buttons.forEach((button) => {
+      button.addEventListener('click', () => showPanel(button.dataset.showcaseTab));
     });
+    if (select) select.addEventListener('change', () => showPanel(select.value));
   });
 
   // ========================================

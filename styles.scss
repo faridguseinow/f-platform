@@ -181,6 +181,7 @@ button { cursor: pointer; }
 // ========================================
 .showcase { background: #fff; }
 .showcase-tabs { border: 1px solid var(--border); border-radius: 18px; padding: 16px; box-shadow: var(--shadow); }
+.showcase-select { display: none; }
 .tab-list { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 16px; }
 .tab-button { min-height: 42px; padding: 10px 14px; border: 1px solid var(--border); border-radius: var(--radius); background: #fff; color: var(--muted); font-weight: 800; }
 .tab-button.active { color: #fff; background: var(--primary); border-color: var(--primary); }
@@ -358,6 +359,10 @@ button { cursor: pointer; }
   .hero-slide img { max-height: 360px; }
   .hero-slide figcaption { min-height: 300px; }
   .feature-list, .result-cards, .blog-grid, .footer-grid { grid-template-columns: 1fr; }
+  .showcase-select { display: grid; gap: 7px; margin-bottom: 16px; color: var(--text); font-weight: 800; }
+  .showcase-select span { font-size: 14px; }
+  .showcase-select select { width: 100%; min-height: 48px; padding: 0 42px 0 14px; border: 1px solid var(--border); border-radius: var(--radius); background: #fff; color: var(--text); font: inherit; }
+  .tab-list { display: none; }
   .showcase-image, .showcase-image img { min-height: 310px; }
   .application-section, .legal-page { padding: 112px 0 72px; }
   .footer-bottom { flex-direction: column; }
@@ -372,7 +377,6 @@ button { cursor: pointer; }
   .hero-slider, .hero-slides { min-height: 320px; }
   .hero-slide figcaption { min-height: 250px; }
   .feature-item, .contact-form, .onboarding, .legal-document { padding: 22px; }
-  .tab-list { display: grid; grid-template-columns: 1fr; }
   .blog-card img { height: 190px; }
 }
 @media (max-width: 390px) {
