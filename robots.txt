@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://freedomplatform.cc/sitemap.xml

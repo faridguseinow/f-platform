@@ -10,83 +10,172 @@ const LINKS = {
   email: 'mailto:hello@freedomplatform.cc'
 };
 
+const LANGUAGES = ['az', 'ru', 'en'];
+const ACTIVE_LANGUAGE = LANGUAGES.includes(document.documentElement.lang) ? document.documentElement.lang : 'az';
+const DYNAMIC_TRANSLATIONS = {
+  ru: {
+    'Əsas panel': 'Главная панель', 'Sessiyalar': 'Сессии', 'Sifarişlər': 'Заказы', 'Anbar': 'Склад',
+    'Maliyyə': 'Финансы', 'Kassa': 'Касса', 'Növbələr': 'Смены', 'İş yerləri': 'Рабочие места',
+    'Məhsullar': 'Товары', 'Müştərilər': 'Клиенты', 'Hesabatlar': 'Отчёты', 'İstifadəçilər': 'Пользователи',
+    'Gündəlik satış, aktiv əməliyyatlar və əsas göstəricilər bir baxışda görünür.': 'Ежедневные продажи, активные операции и ключевые показатели видны с первого взгляда.',
+    'İş yerləri üzrə sessiyaları başladın, dayandırın və istifadə müddətini izləyin.': 'Запускайте и завершайте сессии по рабочим местам и контролируйте время использования.',
+    'Məhsul və xidmət satışlarını eyni sifariş axınında idarə edin.': 'Управляйте продажами товаров и услуг в едином процессе заказов.',
+    'Qalıqlar, alışlar və anbar hərəkətləri üzrə nəzarəti bir yerdə saxlayın.': 'Контролируйте остатки, закупки и складские движения в одном месте.',
+    'Gəlir, xərc və biznes nəticələrini daha aydın izləyin.': 'Наглядно отслеживайте доходы, расходы и результаты бизнеса.',
+    'Nağd və kart ödənişlərini, kassa qalığını və gündəlik hərəkətləri izləyin.': 'Отслеживайте наличные и карточные платежи, остаток кассы и ежедневные операции.',
+    'İşçi növbələrinin açılışını, bağlanışını və nəticələrini nəzarətdə saxlayın.': 'Контролируйте открытие, закрытие и результаты смен сотрудников.',
+    'Masa, oyun zonası, VIP otaq və digər iş sahələrinin statusunu real vaxtda görün.': 'Следите за статусом столов, игровых зон, VIP-комнат и других рабочих мест в реальном времени.',
+    'Məhsul, xidmət, qiymət və satış məlumatlarını vahid kataloqda idarə edin.': 'Управляйте товарами, услугами, ценами и продажами в едином каталоге.',
+    'Müştəri profillərini, ziyarət tarixçəsini və loyallıq məlumatlarını bir yerdə saxlayın.': 'Храните профили клиентов, историю посещений и данные лояльности в одном месте.',
+    'Satış, sessiya, anbar və maliyyə göstəricilərini aydın hesabatlarda müqayisə edin.': 'Сравнивайте продажи, сессии, складские и финансовые показатели в понятных отчётах.',
+    'Komanda üzvləri üçün rollar, girişlər və səlahiyyət səviyyələri təyin edin.': 'Назначайте роли, доступы и уровни полномочий для команды.',
+    'Müraciətiniz qəbul edildi.': 'Ваша заявка принята.'
+  },
+  en: {
+    'Əsas panel': 'Dashboard', 'Sessiyalar': 'Sessions', 'Sifarişlər': 'Orders', 'Anbar': 'Inventory',
+    'Maliyyə': 'Finance', 'Kassa': 'Cash desk', 'Növbələr': 'Shifts', 'İş yerləri': 'Workstations',
+    'Məhsullar': 'Products', 'Müştərilər': 'Customers', 'Hesabatlar': 'Reports', 'İstifadəçilər': 'Users',
+    'Gündəlik satış, aktiv əməliyyatlar və əsas göstəricilər bir baxışda görünür.': 'See daily sales, active operations and key metrics at a glance.',
+    'İş yerləri üzrə sessiyaları başladın, dayandırın və istifadə müddətini izləyin.': 'Start and stop sessions by workstation and track usage time.',
+    'Məhsul və xidmət satışlarını eyni sifariş axınında idarə edin.': 'Manage product and service sales in one ordering flow.',
+    'Qalıqlar, alışlar və anbar hərəkətləri üzrə nəzarəti bir yerdə saxlayın.': 'Control stock, purchases and inventory movements in one place.',
+    'Gəlir, xərc və biznes nəticələrini daha aydın izləyin.': 'Track revenue, expenses and business results more clearly.',
+    'Nağd və kart ödənişlərini, kassa qalığını və gündəlik hərəkətləri izləyin.': 'Track cash and card payments, cash balance and daily movements.',
+    'İşçi növbələrinin açılışını, bağlanışını və nəticələrini nəzarətdə saxlayın.': 'Control employee shift opening, closing and results.',
+    'Masa, oyun zonası, VIP otaq və digər iş sahələrinin statusunu real vaxtda görün.': 'See the live status of tables, gaming zones, VIP rooms and other work areas.',
+    'Məhsul, xidmət, qiymət və satış məlumatlarını vahid kataloqda idarə edin.': 'Manage products, services, prices and sales data in one catalog.',
+    'Müştəri profillərini, ziyarət tarixçəsini və loyallıq məlumatlarını bir yerdə saxlayın.': 'Keep customer profiles, visit history and loyalty data in one place.',
+    'Satış, sessiya, anbar və maliyyə göstəricilərini aydın hesabatlarda müqayisə edin.': 'Compare sales, session, inventory and finance metrics in clear reports.',
+    'Komanda üzvləri üçün rollar, girişlər və səlahiyyət səviyyələri təyin edin.': 'Assign roles, access and permission levels for team members.',
+    'Müraciətiniz qəbul edildi.': 'Your application has been received.'
+  }
+};
+
+const translateDynamic = (text) => DYNAMIC_TRANSLATIONS[ACTIVE_LANGUAGE]?.[text] || text;
+const assetUrl = (relativePath) => {
+  const script = document.querySelector('script[src$="script.js"]');
+  return new URL(relativePath, script?.src || document.baseURI).href;
+};
+
 const SHOWCASE = {
   dashboard: {
     title: 'Əsas panel',
     text: 'Gündəlik satış, aktiv əməliyyatlar və əsas göstəricilər bir baxışda görünür.',
-    image: 'assets/screenshots/employee_dashboard.png',
+    image: assetUrl('assets/screenshots/employee_dashboard.png'),
     alt: 'Freedom Platform əsas panel görüntüsü'
   },
   sessions: {
     title: 'Sessiyalar',
     text: 'İş yerləri üzrə sessiyaları başladın, dayandırın və istifadə müddətini izləyin.',
-    image: 'assets/screenshots/sessions.png',
+    image: assetUrl('assets/screenshots/sessions.png'),
     alt: 'Freedom Platform sessiyalar görüntüsü'
   },
   orders: {
     title: 'Sifarişlər',
     text: 'Məhsul və xidmət satışlarını eyni sifariş axınında idarə edin.',
-    image: 'assets/screenshots/orders.png',
+    image: assetUrl('assets/screenshots/orders.png'),
     alt: 'Freedom Platform sifarişlər görüntüsü'
   },
   inventory: {
     title: 'Anbar',
     text: 'Qalıqlar, alışlar və anbar hərəkətləri üzrə nəzarəti bir yerdə saxlayın.',
-    image: 'assets/screenshots/inventory.png',
+    image: assetUrl('assets/screenshots/inventory.png'),
     alt: 'Freedom Platform anbar görüntüsü'
   },
   finance: {
     title: 'Maliyyə',
     text: 'Gəlir, xərc və biznes nəticələrini daha aydın izləyin.',
-    image: 'assets/screenshots/finance.png',
+    image: assetUrl('assets/screenshots/finance.png'),
     alt: 'Freedom Platform maliyyə görüntüsü'
   },
   cash: {
     title: 'Kassa',
     text: 'Nağd və kart ödənişlərini, kassa qalığını və gündəlik hərəkətləri izləyin.',
-    image: 'assets/screenshots/cash.png',
+    image: assetUrl('assets/screenshots/cash.png'),
     alt: 'Freedom Platform kassa görüntüsü'
   },
   shifts: {
     title: 'Növbələr',
     text: 'İşçi növbələrinin açılışını, bağlanışını və nəticələrini nəzarətdə saxlayın.',
-    image: 'assets/screenshots/shifts.png',
+    image: assetUrl('assets/screenshots/shifts.png'),
     alt: 'Freedom Platform növbələr görüntüsü'
   },
   workplaces: {
     title: 'İş yerləri',
     text: 'Masa, oyun zonası, VIP otaq və digər iş sahələrinin statusunu real vaxtda görün.',
-    image: 'assets/screenshots/workplaces.png',
+    image: assetUrl('assets/screenshots/workplaces.png'),
     alt: 'Freedom Platform iş yerləri görüntüsü'
   },
   products: {
     title: 'Məhsullar',
     text: 'Məhsul, xidmət, qiymət və satış məlumatlarını vahid kataloqda idarə edin.',
-    image: 'assets/screenshots/products.png',
+    image: assetUrl('assets/screenshots/products.png'),
     alt: 'Freedom Platform məhsullar görüntüsü'
   },
   customers: {
     title: 'Müştərilər',
     text: 'Müştəri profillərini, ziyarət tarixçəsini və loyallıq məlumatlarını bir yerdə saxlayın.',
-    image: 'assets/screenshots/customers.png',
+    image: assetUrl('assets/screenshots/customers.png'),
     alt: 'Freedom Platform müştərilər görüntüsü'
   },
   reports: {
     title: 'Hesabatlar',
     text: 'Satış, sessiya, anbar və maliyyə göstəricilərini aydın hesabatlarda müqayisə edin.',
-    image: 'assets/screenshots/reports.png',
+    image: assetUrl('assets/screenshots/reports.png'),
     alt: 'Freedom Platform hesabatlar görüntüsü'
   },
   users: {
     title: 'İstifadəçilər',
     text: 'Komanda üzvləri üçün rollar, girişlər və səlahiyyət səviyyələri təyin edin.',
-    image: 'assets/screenshots/users.png',
+    image: assetUrl('assets/screenshots/users.png'),
     alt: 'Freedom Platform istifadəçilər görüntüsü'
   }
 };
 
 document.addEventListener('DOMContentLoaded', () => {
   const header = document.querySelector('[data-header]');
+
+  // ========================================
+  // LANGUAGE SWITCHER
+  // ========================================
+  const getCurrentRoute = () => {
+    const parts = window.location.pathname.split('/').filter(Boolean);
+    const languagePosition = parts.findIndex((part) => LANGUAGES.includes(part));
+    if (languagePosition >= 0) return parts.slice(languagePosition + 1).join('/') || 'index.html';
+    const fileName = parts.at(-1) || 'index.html';
+    return parts.at(-2) === 'blog' ? `blog/${fileName}` : fileName;
+  };
+
+  const languageHref = (language) => {
+    const route = getCurrentRoute();
+    if (window.location.protocol !== 'file:') {
+      const cleanRoute = route === 'index.html' ? '' : route;
+      return `/${language}/${cleanRoute}${window.location.hash}`;
+    }
+    const parts = window.location.pathname.split('/').filter(Boolean);
+    const languagePosition = parts.findIndex((part) => LANGUAGES.includes(part));
+    const routeDepth = route.split('/').length;
+    const levelsUp = languagePosition >= 0 ? routeDepth : Math.max(routeDepth - 1, 0);
+    return `${'../'.repeat(levelsUp)}${language}/${route}${window.location.hash}`;
+  };
+
+  const createLanguageSwitcher = () => {
+    const nav = document.createElement('nav');
+    nav.className = 'language-switcher';
+    nav.setAttribute('aria-label', ACTIVE_LANGUAGE === 'ru' ? 'Выбор языка' : ACTIVE_LANGUAGE === 'en' ? 'Language selector' : 'Dil seçimi');
+    nav.innerHTML = LANGUAGES.map((language) =>
+      `<a href="${languageHref(language)}" lang="${language}" hreflang="${language}"${language === ACTIVE_LANGUAGE ? ' aria-current="page"' : ''}>${language.toUpperCase()}</a>`
+    ).join('');
+    return nav;
+  };
+
+  const headerActions = header?.querySelector('.header-actions');
+  const mobileLanguagePanel = header?.querySelector('[data-mobile-panel]');
+  if (headerActions) headerActions.prepend(createLanguageSwitcher());
+  if (mobileLanguagePanel) {
+    const mobileNavigation = mobileLanguagePanel.querySelector('nav');
+    mobileNavigation?.after(createLanguageSwitcher());
+  }
 
   // ========================================
   // HEADER
@@ -100,7 +189,14 @@ document.addEventListener('DOMContentLoaded', () => {
 
   document.querySelectorAll('[data-external]').forEach((link) => {
     const key = link.dataset.external;
-    if (LINKS[key]) link.href = LINKS[key];
+    if (!LINKS[key]) return;
+    if (key === 'demo' || key === 'login') {
+      const url = new URL(LINKS[key]);
+      url.searchParams.set('lang', ACTIVE_LANGUAGE);
+      link.href = url.href;
+    } else {
+      link.href = LINKS[key];
+    }
   });
 
   // ========================================
@@ -255,9 +351,9 @@ document.addEventListener('DOMContentLoaded', () => {
 
       imageBox.classList.add('fading');
       window.setTimeout(() => {
-        title.textContent = data.title;
-        text.textContent = data.text;
-        image.alt = data.alt;
+        title.textContent = translateDynamic(data.title);
+        text.textContent = translateDynamic(data.text);
+        image.alt = `${translateDynamic(data.title)} — Freedom Platform`;
         imageBox.classList.remove('is-missing');
         image.src = data.image;
         imageBox.classList.remove('fading');
@@ -297,7 +393,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
       // TODO: connect application form backend/email.
       form.reset();
-      status.textContent = 'Müraciətiniz qəbul edildi.';
+      status.textContent = translateDynamic('Müraciətiniz qəbul edildi.');
     });
   });
 });
