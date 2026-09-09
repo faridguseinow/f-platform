@@ -7,7 +7,7 @@ const LINKS = {
   demo: 'https://demo.freedomplatform.cc',
   login: 'https://app.freedomplatform.cc',
   instagram: 'https://instagram.com/FreedomPlatform.az',
-  email: 'mailto:hello@freedomplatform.cc'
+  email: 'mailto:farid.guseinow@gmail.com'
 };
 
 const LANGUAGES = ['az', 'ru', 'en'];
@@ -29,7 +29,9 @@ const DYNAMIC_TRANSLATIONS = {
     'Müştəri profillərini, ziyarət tarixçəsini və loyallıq məlumatlarını bir yerdə saxlayın.': 'Храните профили клиентов, историю посещений и данные лояльности в одном месте.',
     'Satış, sessiya, anbar və maliyyə göstəricilərini aydın hesabatlarda müqayisə edin.': 'Сравнивайте продажи, сессии, складские и финансовые показатели в понятных отчётах.',
     'Komanda üzvləri üçün rollar, girişlər və səlahiyyət səviyyələri təyin edin.': 'Назначайте роли, доступы и уровни полномочий для команды.',
-    'Müraciətiniz qəbul edildi.': 'Ваша заявка принята.'
+    'Müraciət göndərilir...': 'Заявка отправляется...',
+    'Müraciətiniz qəbul edildi.': 'Ваша заявка принята.',
+    'Müraciəti göndərmək mümkün olmadı. Zəhmət olmasa, bir az sonra yenidən cəhd edin.': 'Не удалось отправить заявку. Пожалуйста, попробуйте ещё раз позже.'
   },
   en: {
     'Əsas panel': 'Dashboard', 'Sessiyalar': 'Sessions', 'Sifarişlər': 'Orders', 'Anbar': 'Inventory',
@@ -47,7 +49,9 @@ const DYNAMIC_TRANSLATIONS = {
     'Müştəri profillərini, ziyarət tarixçəsini və loyallıq məlumatlarını bir yerdə saxlayın.': 'Keep customer profiles, visit history and loyalty data in one place.',
     'Satış, sessiya, anbar və maliyyə göstəricilərini aydın hesabatlarda müqayisə edin.': 'Compare sales, session, inventory and finance metrics in clear reports.',
     'Komanda üzvləri üçün rollar, girişlər və səlahiyyət səviyyələri təyin edin.': 'Assign roles, access and permission levels for team members.',
-    'Müraciətiniz qəbul edildi.': 'Your application has been received.'
+    'Müraciət göndərilir...': 'Sending your application...',
+    'Müraciətiniz qəbul edildi.': 'Your application has been received.',
+    'Müraciəti göndərmək mümkün olmadı. Zəhmət olmasa, bir az sonra yenidən cəhd edin.': 'We could not send your application. Please try again later.'
   }
 };
 
@@ -383,17 +387,46 @@ document.addEventListener('DOMContentLoaded', () => {
   // CONTACT FORM
   // ========================================
   document.querySelectorAll('[data-contact-form]').forEach((form) => {
+    // A local file preview cannot reliably call a cross-origin AJAX endpoint.
+    // In that mode, use the form's native POST action instead.
+    if (window.location.protocol === 'file:') return;
+
     const status = form.querySelector('[data-form-status]');
-    form.addEventListener('submit', (event) => {
+    const submitButton = form.querySelector('[type="submit"]');
+
+    form.addEventListener('submit', async (event) => {
       event.preventDefault();
       if (!form.checkValidity()) {
         form.reportValidity();
         return;
       }
 
-      // TODO: connect application form backend/email.
-      form.reset();
-      status.textContent = translateDynamic('Müraciətiniz qəbul edildi.');
+      if (submitButton?.disabled) return;
+      if (submitButton) submitButton.disabled = true;
+      form.setAttribute('aria-busy', 'true');
+      status.dataset.state = 'sending';
+      status.textContent = translateDynamic('Müraciət göndərilir...');
+
+      try {
+        const response = await fetch(form.dataset.endpoint, {
+          method: 'POST',
+          headers: { Accept: 'application/json' },
+          body: new FormData(form)
+        });
+        const result = await response.json();
+        const succeeded = result.success === true || result.success === 'true';
+        if (!response.ok || !succeeded) throw new Error('Contact form submission failed');
+
+        form.reset();
+        status.dataset.state = 'success';
+        status.textContent = translateDynamic('Müraciətiniz qəbul edildi.');
+      } catch (error) {
+        status.dataset.state = 'error';
+        status.textContent = translateDynamic('Müraciəti göndərmək mümkün olmadı. Zəhmət olmasa, bir az sonra yenidən cəhd edin.');
+      } finally {
+        if (submitButton) submitButton.disabled = false;
+        form.removeAttribute('aria-busy');
+      }
     });
   });
 });

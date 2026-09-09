@@ -200,6 +200,15 @@ button { cursor: pointer; }
 .showcase-image.is-missing figcaption { display: block; }
 .showcase-image.fading img { opacity: .25; transform: translateY(6px); }
 
+.pricing-section { background: #fff; }
+.pricing-layout { display: grid; grid-template-columns: .85fr 1.15fr; gap: 64px; align-items: center; }
+.pricing-copy h2 { margin: 14px 0 18px; font-size: clamp(38px, 5vw, 58px); line-height: 1.06; }
+.pricing-copy p, .pricing-card p { margin: 0; color: var(--muted); font-size: 18px; }
+.pricing-card { display: grid; gap: 24px; padding: 36px; border: 1px solid var(--border); border-radius: 16px; background: var(--surface); box-shadow: var(--shadow); }
+.pricing-card h3 { margin: 12px 0 8px; font-size: clamp(30px, 4vw, 44px); }
+.pricing-card .check-list { margin: 0; }
+.pricing-card .btn { justify-self: start; }
+
 // ========================================
 // 07. DEMO / ONBOARDING
 // ========================================
@@ -262,7 +271,11 @@ button { cursor: pointer; }
 .contact-form .consent { display: grid; grid-template-columns: auto 1fr; gap: 10px; align-items: start; color: var(--muted); font-size: 13px; font-weight: 600; }
 .contact-form .consent input { width: 18px; height: 18px; margin-top: 2px; accent-color: var(--primary); }
 .contact-form .consent a { color: var(--primary-hover); text-decoration: underline; }
+.contact-form .form-honeypot { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+.contact-form button:disabled { cursor: wait; opacity: .7; }
 .form-status { min-height: 24px; margin: 0; color: var(--primary-hover); font-weight: 800; }
+.form-status[data-state="sending"] { color: var(--muted); }
+.form-status[data-state="error"] { color: #b42318; }
 .legal-page { padding: 142px 0 96px; background: var(--surface); }
 .legal-document { padding: 42px; border: 1px solid var(--border); border-radius: 16px; background: #fff; }
 .legal-document h1 { margin: 10px 0 8px; font-size: clamp(38px, 5vw, 58px); line-height: 1.08; }
@@ -349,7 +362,7 @@ button { cursor: pointer; }
   .site-header.menu-open .mobile-panel > .language-switcher { opacity: 1; transform: translateY(0); transition-delay: .32s; }
   .site-header.menu-open .mobile-actions { opacity: 1; transform: translateY(0); transition-delay: .34s; }
   .mobile-actions .btn { min-height: 52px; }
-  .hero-grid, .demo-grid, .application-grid, .showcase-panel { grid-template-columns: 1fr; }
+  .hero-grid, .pricing-layout, .demo-grid, .application-grid, .showcase-panel { grid-template-columns: 1fr; }
   .application-copy { position: static; }
   .hero-grid { min-height: auto; }
   .feature-list { grid-template-columns: repeat(2, 1fr); }

@@ -605,6 +605,53 @@ button {
   transform: translateY(6px);
 }
 
+.pricing-section {
+  background: #fff;
+}
+
+.pricing-layout {
+  display: grid;
+  grid-template-columns: .85fr 1.15fr;
+  gap: 64px;
+  align-items: center;
+}
+
+.pricing-copy h2 {
+  margin: 14px 0 18px;
+  font-size: clamp(38px, 5vw, 58px);
+  line-height: 1.06;
+}
+
+.pricing-copy p,
+.pricing-card p {
+  margin: 0;
+  color: var(--muted);
+  font-size: 18px;
+}
+
+.pricing-card {
+  display: grid;
+  gap: 24px;
+  padding: 36px;
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  background: var(--surface);
+  box-shadow: var(--shadow);
+}
+
+.pricing-card h3 {
+  margin: 12px 0 8px;
+  font-size: clamp(30px, 4vw, 44px);
+}
+
+.pricing-card .check-list {
+  margin: 0;
+}
+
+.pricing-card .btn {
+  justify-self: start;
+}
+
 .demo-section {
   background: var(--soft-green);
 }
@@ -895,11 +942,32 @@ button {
   text-decoration: underline;
 }
 
+.contact-form .form-honeypot {
+  position: absolute;
+  left: -9999px;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}
+
+.contact-form button:disabled {
+  cursor: wait;
+  opacity: .7;
+}
+
 .form-status {
   min-height: 24px;
   margin: 0;
   color: var(--primary-hover);
   font-weight: 800;
+}
+
+.form-status[data-state="sending"] {
+  color: var(--muted);
+}
+
+.form-status[data-state="error"] {
+  color: #b42318;
 }
 
 .legal-page {
@@ -1230,6 +1298,7 @@ button {
   }
 
   .hero-grid,
+  .pricing-layout,
   .demo-grid,
   .application-grid,
   .showcase-panel {
