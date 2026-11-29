@@ -33,6 +33,13 @@ export const messages = [
   ["İstifadə şərtləri", "Условия использования", "Terms of Use"],
   ["Biznes idarəetməsi üçün vahid platforma.", "Единая платформа для управления бизнесом.", "One platform for business management."],
   ["© 2026 Freedom Platform. Bütün hüquqlar qorunur.", "© 2026 Freedom Platform. Все права защищены.", "© 2026 Freedom Platform. All rights reserved."],
+  ["Oyun və əyləncə məkanları üçün idarəetmə sistemi", "Система управления для игровых и развлекательных заведений", "Management system for gaming and entertainment venues"],
+  ["Zal xəritəsi, saatlıq taymerlər, sifarişlər, kassa, növbələr, anbar və maliyyə — hamısı bir platformada.", "Карта зала, почасовые таймеры, заказы, касса, смены, склад и финансы — всё на одной платформе.", "Hall map, hourly timers, orders, cash desk, shifts, inventory and finance — all on one platform."],
+  ["Zal xəritəsi: hər konsol, masa və bilyard üçün canlı taymer", "Карта зала: живой таймер для каждой консоли, стола и бильярда", "Hall map: a live timer for every console, table and pool table"],
+  ["Coworking", "Коворкинг", "Coworking"],
+  ["Karaoke", "Караоке", "Karaoke"],
+  ["Antikafe", "Антикафе", "Anti-café"],
+  ["Sessiyalar", "Сессии", "Sessions"],
   ["Kiçik biznes üçün hər şey bir yerdə", "Всё для малого бизнеса в одном месте", "Everything small businesses need in one place"],
   ["Satış, sifariş, növbə, iş yerləri, anbar və maliyyə proseslərini vahid platformada birləşdirin.", "Объедините продажи, заказы, смены, рабочие места, склад и финансы на одной платформе.", "Bring sales, orders, shifts, workstations, inventory and finance together on one platform."],
   ["Canva mockup əlavə ediləcək", "Будет добавлен макет продукта", "Product mockup coming soon"],
@@ -235,6 +242,11 @@ export const messages = [
 ];
 
 export const attributes = [
+  ["Freedom Platform zal xəritəsi: konsollar, masalar və bilyard üçün canlı taymerlər", "Карта зала Freedom Platform: живые таймеры для консолей, столов и бильярда", "Freedom Platform hall map: live timers for consoles, tables and pool tables"],
+  ["Neon işıqda PlayStation geympadı", "PlayStation-геймпад в неоновом свете", "PlayStation gamepad in neon light"],
+  ["Oyun kresloları və kompüterlərlə kompüter klubu zalı", "Зал компьютерного клуба с игровыми креслами и компьютерами", "Computer club hall with gaming chairs and PCs"],
+  ["Qaranlıq zalda yaşıl bilyard masası", "Зелёный бильярдный стол в тёмном зале", "Green pool table in a dark hall"],
+  ["Freedom Platform — oyun və əyləncə məkanları üçün idarəetmə sistemi", "Freedom Platform — система управления для игровых и развлекательных заведений", "Freedom Platform — management system for gaming and entertainment venues"],
   ["Əsas naviqasiya", "Основная навигация", "Main navigation"],
   ["Mobil naviqasiya", "Мобильная навигация", "Mobile navigation"],
   ["Menyunu aç", "Открыть меню", "Open menu"],

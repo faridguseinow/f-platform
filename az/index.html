@@ -12,10 +12,12 @@
     <link rel="alternate" hreflang="x-default" href="https://freedomplatform.cc/az/">
     <meta property="og:locale" content="az_AZ">
     <meta property="og:type" content="website">
-    <meta property="og:title" content="Freedom Platform — Biznes üçünidarəetmə sistemi">
+    <meta property="og:title" content="Freedom Platform — oyun və əyləncə məkanları üçün idarəetmə sistemi">
     <meta property="og:description" content="Gaming, bilyard, lounge və digər bizneslər üçün sifariş, növbə, kassa, anbar və maliyyə idarəetmə platforması.">
     <meta property="og:url" content="https://freedomplatform.cc/az/">
     <meta property="og:image" content="https://freedomplatform.cc/assets/images/og-image.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
     <meta name="twitter:card" content="summary_large_image">
     <meta name="theme-color" content="#009454">
     <link rel="icon" href="../favicon.svg" type="image/svg+xml">
@@ -73,34 +75,49 @@
       <section class="hero">
         <div class="container hero-grid">
           <div class="hero-copy reveal">
-            <h1>Biznesiniz üçün idarəetmə sistemi</h1>
-            <p>Satış, sifariş, növbə, iş yerləri, anbar və maliyyə proseslərini vahid platformada birləşdirin.</p>
+            <h1>Oyun və əyləncə məkanları üçün idarəetmə sistemi</h1>
+            <p>Zal xəritəsi, saatlıq taymerlər, sifarişlər, kassa, növbələr, anbar və maliyyə — hamısı bir platformada.</p>
             <div class="hero-actions">
-              <a class="btn btn-primary btn-large" href="#" data-external="demo">Demo versiya</a>
+              <a class="btn btn-primary btn-large" href="https://demo.freedomplatform.cc" data-external="demo">Demo versiya</a>
               <a class="btn btn-ghost btn-large" href="#platform">Platformanı kəşf et</a>
             </div>
           </div>
 
+          <figure class="hero-shot reveal">
+            <div class="browser-frame">
+              <div class="browser-bar" aria-hidden="true"><i></i><i></i><i></i><span>app.freedomplatform.cc</span></div>
+              <picture>
+                <source srcset="../assets/screenshots/hall-map-dark.webp" type="image/webp">
+                <img src="../assets/screenshots/hall-map-dark.png" alt="Freedom Platform zal xəritəsi: konsollar, masalar və bilyard üçün canlı taymerlər" width="1036" height="637" fetchpriority="high">
+              </picture>
+            </div>
+            <figcaption><span class="live-dot" aria-hidden="true"></span>Zal xəritəsi: hər konsol, masa və bilyard üçün canlı taymer</figcaption>
+          </figure>
+
+          <!-- TODO(hero-slider): Canva mockup slayderi müvəqqəti gizlədilib, çünki mockup-lar hələ hazır deyil.
+               Qaytarmaq üçün: yuxarıdakı <figure class="hero-shot"> blokunu silin və bu şərhin içindəki markup-u açın.
+               Slayder JS-i (script.js → HERO SLIDER) və CSS (.hero-slider) yerində qalıb.
           <div class="hero-slider reveal" data-hero-slider aria-label="Platforma mockup slayderi">
             <div class="hero-slides">
               <figure class="hero-slide active" data-slide>
-                <!-- Replace with real Canva mockup: assets/mockups/hero-01.png -->
+                [Replace with real Canva mockup: assets/mockups/hero-01.png]
                 <img class="mockup-image" src="../assets/mockups/hero-1.svg" alt="Freedom Platform əsas panel mockup" width="920" height="620">
                 <figcaption>Canva mockup əlavə ediləcək</figcaption>
               </figure>
               <figure class="hero-slide" data-slide>
-                <!-- Replace with real Canva mockup: assets/mockups/hero-02.png -->
+                [Replace with real Canva mockup: assets/mockups/hero-02.png]
                 <img class="mockup-image" src="../assets/mockups/hero-2.svg" alt="Freedom Platform sessiyalar mockup" width="920" height="620" loading="lazy">
                 <figcaption>Canva mockup əlavə ediləcək</figcaption>
               </figure>
               <figure class="hero-slide" data-slide>
-                <!-- Replace with real Canva mockup: assets/mockups/hero-03.png -->
+                [Replace with real Canva mockup: assets/mockups/hero-03.png]
                 <img class="mockup-image" src="../assets/mockups/hero-3.svg" alt="Freedom Platform maliyyə mockup" width="920" height="620" loading="lazy">
                 <figcaption>Canva mockup əlavə ediləcək</figcaption>
               </figure>
             </div>
             <div class="slider-dots" data-slider-dots aria-label="Slayder naviqasiyası"></div>
           </div>
+          END TODO(hero-slider) -->
         </div>
       </section>
 
@@ -108,10 +125,10 @@
         <div class="business-marquee" aria-label="Uyğun biznes modelləri">
           <div class="business-marquee-track">
             <div class="business-marquee-group">
-              <span>PlayStation klubları</span><span>Gaming mərkəzləri</span><span>Kompüter klubları</span><span>Bilyard zalları</span><span>Lounge məkanları</span><span>VIP otaqlar</span><span>Əyləncə mərkəzləri</span><span>Coworking</span><span>Karaoke</span><span>Kafe və restoranlar</span><span>Antikafe</span>
+              <span><i class="marquee-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6.5 8h11a4 4 0 0 1 3.9 4.8l-.7 3.4a2.3 2.3 0 0 1-4 1L15 15H9l-1.7 2.2a2.3 2.3 0 0 1-4-1l-.7-3.4A4 4 0 0 1 6.5 8Z"/><path d="M7.5 10.5v3M6 12h3M15.5 11h.01M17.5 13h.01"/></svg></i>PlayStation klubları</span><span><i class="marquee-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 15v-3a8 8 0 0 1 16 0v3"/><path d="M4 15h3v5H5.5A1.5 1.5 0 0 1 4 18.5V15ZM20 15h-3v5h1.5a1.5 1.5 0 0 0 1.5-1.5V15Z"/></svg></i>Gaming mərkəzləri</span><span><i class="marquee-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg></i>Kompüter klubları</span><span><i class="marquee-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3.5"/></svg></i>Bilyard zalları</span><span><i class="marquee-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5.5 11V8a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v3"/><path d="M3 13a2 2 0 0 1 4 0v1h10v-1a2 2 0 0 1 4 0v4H3v-4Z"/><path d="M5 18v2M19 18v2"/></svg></i>Lounge məkanları</span><span><i class="marquee-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 8l4.5 4L12 5l4.5 7L21 8l-2 10H5L3 8Z"/><path d="M5 21h14"/></svg></i>VIP otaqlar</span><span><i class="marquee-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 7h18v3.5a1.5 1.5 0 0 0 0 3V17H3v-3.5a1.5 1.5 0 0 0 0-3V7Z"/><path d="M15 7v2M15 11v2M15 15v2"/></svg></i>Əyləncə mərkəzləri</span><span><i class="marquee-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="5" y="5" width="14" height="10" rx="1.5"/><path d="M2.5 19h19"/></svg></i>Coworking</span><span><i class="marquee-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21M8.5 21h7"/></svg></i>Karaoke</span><span><i class="marquee-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 9h12v4.5A5.5 5.5 0 0 1 10.5 19h-1A5.5 5.5 0 0 1 4 13.5V9Z"/><path d="M16 10.5h1.5a2.5 2.5 0 0 1 0 5H16M8 3.5v2.5M12 3.5v2.5"/></svg></i>Kafe və restoranlar</span><span><i class="marquee-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 3h12M6 21h12"/><path d="M7.5 3v3.2a2 2 0 0 0 .6 1.4L12 12l-3.9 4.4a2 2 0 0 0-.6 1.4V21M16.5 3v3.2a2 2 0 0 1-.6 1.4L12 12l3.9 4.4a2 2 0 0 1 .6 1.4V21"/></svg></i>Antikafe</span>
             </div>
             <div class="business-marquee-group" aria-hidden="true">
-              <span>PlayStation klubları</span><span>Gaming mərkəzləri</span><span>Kompüter klubları</span><span>Bilyard zalları</span><span>Lounge məkanları</span><span>VIP otaqlar</span><span>Əyləncə mərkəzləri</span><span>Coworking</span><span>Karaoke</span><span>Kafe və restoranlar</span><span>Antikafe</span>
+              <span><i class="marquee-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6.5 8h11a4 4 0 0 1 3.9 4.8l-.7 3.4a2.3 2.3 0 0 1-4 1L15 15H9l-1.7 2.2a2.3 2.3 0 0 1-4-1l-.7-3.4A4 4 0 0 1 6.5 8Z"/><path d="M7.5 10.5v3M6 12h3M15.5 11h.01M17.5 13h.01"/></svg></i>PlayStation klubları</span><span><i class="marquee-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 15v-3a8 8 0 0 1 16 0v3"/><path d="M4 15h3v5H5.5A1.5 1.5 0 0 1 4 18.5V15ZM20 15h-3v5h1.5a1.5 1.5 0 0 0 1.5-1.5V15Z"/></svg></i>Gaming mərkəzləri</span><span><i class="marquee-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg></i>Kompüter klubları</span><span><i class="marquee-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3.5"/></svg></i>Bilyard zalları</span><span><i class="marquee-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5.5 11V8a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v3"/><path d="M3 13a2 2 0 0 1 4 0v1h10v-1a2 2 0 0 1 4 0v4H3v-4Z"/><path d="M5 18v2M19 18v2"/></svg></i>Lounge məkanları</span><span><i class="marquee-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 8l4.5 4L12 5l4.5 7L21 8l-2 10H5L3 8Z"/><path d="M5 21h14"/></svg></i>VIP otaqlar</span><span><i class="marquee-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 7h18v3.5a1.5 1.5 0 0 0 0 3V17H3v-3.5a1.5 1.5 0 0 0 0-3V7Z"/><path d="M15 7v2M15 11v2M15 15v2"/></svg></i>Əyləncə mərkəzləri</span><span><i class="marquee-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="5" y="5" width="14" height="10" rx="1.5"/><path d="M2.5 19h19"/></svg></i>Coworking</span><span><i class="marquee-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21M8.5 21h7"/></svg></i>Karaoke</span><span><i class="marquee-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 9h12v4.5A5.5 5.5 0 0 1 10.5 19h-1A5.5 5.5 0 0 1 4 13.5V9Z"/><path d="M16 10.5h1.5a2.5 2.5 0 0 1 0 5H16M8 3.5v2.5M12 3.5v2.5"/></svg></i>Kafe və restoranlar</span><span><i class="marquee-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 3h12M6 21h12"/><path d="M7.5 3v3.2a2 2 0 0 0 .6 1.4L12 12l-3.9 4.4a2 2 0 0 0-.6 1.4V21M16.5 3v3.2a2 2 0 0 1-.6 1.4L12 12l3.9 4.4a2 2 0 0 1 .6 1.4V21"/></svg></i>Antikafe</span>
             </div>
           </div>
         </div>
@@ -132,17 +149,18 @@
             <article class="feature-item reveal"><span class="icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M16 11a4 4 0 1 0-8 0v3H6v7h12v-7h-2v-3Z"/><path d="M12 17v2"/></svg></span><h3>Giriş və icazələr</h3><p>Komandanız üçün uyğun giriş və səlahiyyət səviyyələri yaradın.</p></article>
           </div>
 
+          <!-- Foto: unsplash.com (Unsplash License), mənbələr assets/photos/README.md-də. Köhnə illüstrasiyalar assets/images/*.svg-də qalır. -->
           <div class="result-cards reveal">
             <article class="result-card">
-              <img src="../assets/images/less-manual-work.svg" alt="Komandanın iş proseslərini planlaşdırması" width="1200" height="800" loading="lazy">
+              <img src="../assets/photos/playstation-controller.jpg" alt="Neon işıqda PlayStation geympadı" width="1600" height="1067" loading="lazy" decoding="async">
               <div><strong>Daha az əl işi</strong><p>Gündəlik hesablamaları və təkrarlanan prosesləri sistemləşdirin.</p></div>
             </article>
             <article class="result-card">
-              <img src="../assets/images/finance.svg" alt="Biznes göstəricilərinin analitika paneli" width="1200" height="800" loading="lazy">
+              <img src="../assets/photos/computer-club.jpg" alt="Oyun kresloları və kompüterlərlə kompüter klubu zalı" width="1600" height="1064" loading="lazy" decoding="async">
               <div><strong>Daha çox nəzarət</strong><p>Biznesinizin əsas əməliyyatlarını vahid sistemdən izləyin.</p></div>
             </article>
             <article class="result-card">
-              <img src="../assets/images/control.svg" alt="Maliyyə hesabatları və hesablamalar" width="1200" height="800" loading="lazy">
+              <img src="../assets/photos/billiard-table.jpg" alt="Qaranlıq zalda yaşıl bilyard masası" width="1600" height="1067" loading="lazy" decoding="async">
               <div><strong>Daha şəffaf maliyyə</strong><p>Gəlir və xərclərin biznes nəticəsinə təsirini daha aydın görün.</p></div>
             </article>
           </div>
@@ -160,22 +178,28 @@
               <span>Paneli seçin</span>
               <select data-showcase-select aria-label="Baxmaq istədiyiniz paneli seçin">
                 <option value="dashboard">Əsas panel</option>
+                <option value="sessions">Sessiyalar</option>
+                <option value="finance">Maliyyə</option>
+                <!-- TODO(showcase): real skrinşot əlavə olunanda qaytarın (assets/screenshots/ + script.js → SHOWCASE)
                 <option value="orders">Sifarişlər</option>
                 <option value="inventory">Anbar</option>
-                <option value="finance">Maliyyə</option>
                 <option value="cash">Kassa</option>
                 <option value="shifts">Növbələr</option>
                 <option value="users">İstifadəçilər</option>
+                -->
               </select>
             </label>
             <div class="tab-list" role="tablist" aria-label="Platforma funksiyaları">
               <button class="tab-button active" type="button" role="tab" aria-selected="true" data-showcase-tab="dashboard">Əsas panel</button>
+              <button class="tab-button" type="button" role="tab" aria-selected="false" data-showcase-tab="sessions">Sessiyalar</button>
+              <button class="tab-button" type="button" role="tab" aria-selected="false" data-showcase-tab="finance">Maliyyə</button>
+              <!-- TODO(showcase): real skrinşot əlavə olunanda qaytarın (assets/screenshots/ + script.js → SHOWCASE)
               <button class="tab-button" type="button" role="tab" aria-selected="false" data-showcase-tab="orders">Sifarişlər</button>
               <button class="tab-button" type="button" role="tab" aria-selected="false" data-showcase-tab="inventory">Anbar</button>
-              <button class="tab-button" type="button" role="tab" aria-selected="false" data-showcase-tab="finance">Maliyyə</button>
               <button class="tab-button" type="button" role="tab" aria-selected="false" data-showcase-tab="cash">Kassa</button>
               <button class="tab-button" type="button" role="tab" aria-selected="false" data-showcase-tab="shifts">Növbələr</button>
               <button class="tab-button" type="button" role="tab" aria-selected="false" data-showcase-tab="users">İstifadəçilər</button>
+              -->
             </div>
             <div class="showcase-panel">
               <div class="showcase-copy">
@@ -183,8 +207,10 @@
                 <p data-showcase-text>Gündəlik satış, aktiv əməliyyatlar və əsas göstəricilər bir baxışda görünür.</p>
               </div>
               <figure class="showcase-image">
-                <img data-showcase-image src="../assets/screenshots/employee_dashboard.png" alt="Freedom Platform əsas panel görüntüsü" width="1120" height="700" loading="lazy">
+                <img data-showcase-image src="../assets/screenshots/employee_dashboard.webp" alt="Freedom Platform əsas panel görüntüsü" width="1776" height="1287" loading="lazy">
+                <!-- TODO(showcase): skrinşot olmayan bölmələr üçün placeholder gizlədilib.
                 <figcaption data-showcase-placeholder>Məhsul görüntüsü əlavə ediləcək</figcaption>
+                -->
               </figure>
             </div>
           </div>
@@ -226,7 +252,7 @@
               <li>Əsas idarəetmə imkanlarını araşdırın</li>
               <li>Anbar və maliyyə funksiyalarına baxın</li>
             </ul>
-            <a class="btn btn-primary btn-large" href="#" data-external="demo">Demonu aç</a>
+            <a class="btn btn-primary btn-large" href="https://demo.freedomplatform.cc" data-external="demo">Demonu aç</a>
           </div>
           <div class="onboarding reveal">
             <h3>Qoşulma prosesi</h3>
@@ -282,7 +308,7 @@
           <p>Biznes idarəetməsi üçün vahid platforma.</p>
         </div>
         <div><h3>Platforma</h3><a href="#demo">Demo</a><a href="./blog.html">Bloq</a><a href="./application.html">Müraciət</a></div>
-        <div><h3>Əlaqə</h3><a href="#" data-external="instagram">Instagram</a><a href="#" data-external="email">E-mail</a><p>@FreedomPlatform.az</p></div>
+        <div><h3>Əlaqə</h3><a href="https://www.instagram.com/freedomplatform.az/" target="_blank" rel="noopener" data-external="instagram">Instagram</a><a href="mailto:farid.guseinow@gmail.com" data-external="email">E-mail</a><p>@FreedomPlatform.az</p></div>
       </div>
       <div class="container footer-bottom"><span>© 2026 Freedom Platform. Bütün hüquqlar qorunur.</span><nav aria-label="Hüquqi məlumat"><a href="./privacy.html">Məxfilik siyasəti</a><a href="./terms.html">İstifadə şərtləri</a></nav></div>
     </footer>

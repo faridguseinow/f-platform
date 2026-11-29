@@ -74,18 +74,29 @@ const rewriteLocalUrls = (html, sourceFile, language) => {
   const outputDirectory = path.posix.dirname(outputFile);
   const sourceDirectory = path.posix.dirname(`/${sourceFile}`);
 
-  return html.replace(/\b(href|src)="([^"]+)"/g, (match, attribute, rawUrl) => {
-    if (/^(?:[a-z]+:|#|\/\/)/i.test(rawUrl)) return match;
+  const rewriteUrl = (rawUrl) => {
+    if (/^(?:[a-z]+:|#|\/\/)/i.test(rawUrl)) return rawUrl;
     const [urlPath, hash = ''] = rawUrl.split('#');
-    if (!urlPath) return match;
+    if (!urlPath) return rawUrl;
 
     const rootTarget = path.posix.resolve(sourceDirectory, urlPath).replace(/^\//, '');
     const isHtml = rootTarget.endsWith('.html');
     const target = isHtml ? path.posix.join(language, rootTarget) : rootTarget;
     let relative = path.posix.relative(outputDirectory, target) || path.posix.basename(target);
     if (!relative.startsWith('.')) relative = `./${relative}`;
-    return `${attribute}="${relative}${hash ? `#${hash}` : ''}"`;
-  });
+    return `${relative}${hash ? `#${hash}` : ''}`;
+  };
+
+  return html
+    .replace(/\b(href|src)="([^"]+)"/g, (match, attribute, rawUrl) => `${attribute}="${rewriteUrl(rawUrl)}"`)
+    // <source srcset="a.webp 1x, b.webp 2x">: rewrite the URL of every candidate.
+    .replace(/\bsrcset="([^"]+)"/g, (match, value) => {
+      const candidates = value.split(',').map((candidate) => {
+        const [url, ...descriptors] = candidate.trim().split(/\s+/);
+        return [rewriteUrl(url), ...descriptors].join(' ');
+      });
+      return `srcset="${candidates.join(', ')}"`;
+    });
 };
 
 const setLanguage = (html, language) => html.replace(/<html lang="[^"]+">/, `<html lang="${language}">`);

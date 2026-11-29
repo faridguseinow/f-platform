@@ -6,7 +6,7 @@
 const LINKS = {
   demo: 'https://demo.freedomplatform.cc',
   login: 'https://app.freedomplatform.cc',
-  instagram: 'https://instagram.com/FreedomPlatform.az',
+  instagram: 'https://www.instagram.com/freedomplatform.az/',
   email: 'mailto:farid.guseinow@gmail.com'
 };
 
@@ -61,17 +61,19 @@ const assetUrl = (relativePath) => {
   return new URL(relativePath, script?.src || document.baseURI).href;
 };
 
+// Only dashboard, sessions and finance have real screenshots; the other tabs are
+// commented out in index.html (TODO(showcase)) until their screenshots exist.
 const SHOWCASE = {
   dashboard: {
     title: 'Əsas panel',
     text: 'Gündəlik satış, aktiv əməliyyatlar və əsas göstəricilər bir baxışda görünür.',
-    image: assetUrl('assets/screenshots/employee_dashboard.png'),
+    image: assetUrl('assets/screenshots/employee_dashboard.webp'),
     alt: 'Freedom Platform əsas panel görüntüsü'
   },
   sessions: {
     title: 'Sessiyalar',
     text: 'İş yerləri üzrə sessiyaları başladın, dayandırın və istifadə müddətini izləyin.',
-    image: assetUrl('assets/screenshots/sessions.png'),
+    image: assetUrl('assets/screenshots/sessia.webp'),
     alt: 'Freedom Platform sessiyalar görüntüsü'
   },
   orders: {
@@ -89,7 +91,7 @@ const SHOWCASE = {
   finance: {
     title: 'Maliyyə',
     text: 'Gəlir, xərc və biznes nəticələrini daha aydın izləyin.',
-    image: assetUrl('assets/screenshots/finance.png'),
+    image: assetUrl('assets/screenshots/finances.webp'),
     alt: 'Freedom Platform maliyyə görüntüsü'
   },
   cash: {

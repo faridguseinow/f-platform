@@ -12,10 +12,12 @@
     <link rel="alternate" hreflang="x-default" href="https://freedomplatform.cc/az/">
     <meta property="og:locale" content="en_US">
     <meta property="og:type" content="website">
-    <meta property="og:title" content="Freedom Platform — business management system">
+    <meta property="og:title" content="Freedom Platform — management system for gaming and entertainment venues">
     <meta property="og:description" content="Order, shift, cash, inventory and finance management platform for gaming, billiards, lounges and other businesses.">
     <meta property="og:url" content="https://freedomplatform.cc/en/">
     <meta property="og:image" content="https://freedomplatform.cc/assets/images/og-image.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
     <meta name="twitter:card" content="summary_large_image">
     <meta name="theme-color" content="#009454">
     <link rel="icon" href="../favicon.svg" type="image/svg+xml">
@@ -73,34 +75,49 @@
       <section class="hero">
         <div class="container hero-grid">
           <div class="hero-copy reveal">
-            <h1>Management system for your business</h1>
-            <p>Bring sales, orders, shifts, workstations, inventory and finance together on one platform.</p>
+            <h1>Management system for gaming and entertainment venues</h1>
+            <p>Hall map, hourly timers, orders, cash desk, shifts, inventory and finance — all on one platform.</p>
             <div class="hero-actions">
-              <a class="btn btn-primary btn-large" href="#" data-external="demo">Demo version</a>
+              <a class="btn btn-primary btn-large" href="https://demo.freedomplatform.cc" data-external="demo">Demo version</a>
               <a class="btn btn-ghost btn-large" href="#platform">Explore the platform</a>
             </div>
           </div>
 
+          <figure class="hero-shot reveal">
+            <div class="browser-frame">
+              <div class="browser-bar" aria-hidden="true"><i></i><i></i><i></i><span>app.freedomplatform.cc</span></div>
+              <picture>
+                <source srcset="../assets/screenshots/hall-map-dark.webp" type="image/webp">
+                <img src="../assets/screenshots/hall-map-dark.png" alt="Freedom Platform hall map: live timers for consoles, tables and pool tables" width="1036" height="637" fetchpriority="high">
+              </picture>
+            </div>
+            <figcaption><span class="live-dot" aria-hidden="true"></span>Hall map: a live timer for every console, table and pool table</figcaption>
+          </figure>
+
+          <!-- TODO(hero-slider): Canva mockup slayderi müvəqqəti gizlədilib, çünki mockup-lar hələ hazır deyil.
+               Qaytarmaq üçün: yuxarıdakı <figure class="hero-shot"> blokunu silin və bu şərhin içindəki markup-u açın.
+               Slayder JS-i (script.js → HERO SLIDER) və CSS (.hero-slider) yerində qalıb.
           <div class="hero-slider reveal" data-hero-slider aria-label="Platforma mockup slayderi">
             <div class="hero-slides">
               <figure class="hero-slide active" data-slide>
-                <!-- Replace with real Canva mockup: assets/mockups/hero-01.png -->
+                [Replace with real Canva mockup: assets/mockups/hero-01.png]
                 <img class="mockup-image" src="../assets/mockups/hero-1.svg" alt="Freedom Platform dashboard mockup" width="920" height="620">
                 <figcaption>Product mockup coming soon</figcaption>
               </figure>
               <figure class="hero-slide" data-slide>
-                <!-- Replace with real Canva mockup: assets/mockups/hero-02.png -->
+                [Replace with real Canva mockup: assets/mockups/hero-02.png]
                 <img class="mockup-image" src="../assets/mockups/hero-2.svg" alt="Freedom Platform sessiyalar mockup" width="920" height="620" loading="lazy">
                 <figcaption>Product mockup coming soon</figcaption>
               </figure>
               <figure class="hero-slide" data-slide>
-                <!-- Replace with real Canva mockup: assets/mockups/hero-03.png -->
+                [Replace with real Canva mockup: assets/mockups/hero-03.png]
                 <img class="mockup-image" src="../assets/mockups/hero-3.svg" alt="Freedom Platform finance mockup" width="920" height="620" loading="lazy">
                 <figcaption>Product mockup coming soon</figcaption>
               </figure>
             </div>
             <div class="slider-dots" data-slider-dots aria-label="Slider navigation"></div>
           </div>
+          END TODO(hero-slider) -->
         </div>
       </section>
 
@@ -108,10 +125,10 @@
         <div class="business-marquee" aria-label="Supported business models">
           <div class="business-marquee-track">
             <div class="business-marquee-group">
-              <span>PlayStation clubs</span><span>Gaming centers</span><span>Computer clubs</span><span>Billiard halls</span><span>Lounge venues</span><span>VIP rooms</span><span>Entertainment centers</span><span>Coworking</span><span>Karaoke</span><span>Cafes and restaurants</span><span>Antikafe</span>
+              <span><i class="marquee-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6.5 8h11a4 4 0 0 1 3.9 4.8l-.7 3.4a2.3 2.3 0 0 1-4 1L15 15H9l-1.7 2.2a2.3 2.3 0 0 1-4-1l-.7-3.4A4 4 0 0 1 6.5 8Z"/><path d="M7.5 10.5v3M6 12h3M15.5 11h.01M17.5 13h.01"/></svg></i>PlayStation clubs</span><span><i class="marquee-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 15v-3a8 8 0 0 1 16 0v3"/><path d="M4 15h3v5H5.5A1.5 1.5 0 0 1 4 18.5V15ZM20 15h-3v5h1.5a1.5 1.5 0 0 0 1.5-1.5V15Z"/></svg></i>Gaming centers</span><span><i class="marquee-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg></i>Computer clubs</span><span><i class="marquee-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3.5"/></svg></i>Billiard halls</span><span><i class="marquee-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5.5 11V8a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v3"/><path d="M3 13a2 2 0 0 1 4 0v1h10v-1a2 2 0 0 1 4 0v4H3v-4Z"/><path d="M5 18v2M19 18v2"/></svg></i>Lounge venues</span><span><i class="marquee-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 8l4.5 4L12 5l4.5 7L21 8l-2 10H5L3 8Z"/><path d="M5 21h14"/></svg></i>VIP rooms</span><span><i class="marquee-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 7h18v3.5a1.5 1.5 0 0 0 0 3V17H3v-3.5a1.5 1.5 0 0 0 0-3V7Z"/><path d="M15 7v2M15 11v2M15 15v2"/></svg></i>Entertainment centers</span><span><i class="marquee-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="5" y="5" width="14" height="10" rx="1.5"/><path d="M2.5 19h19"/></svg></i>Coworking</span><span><i class="marquee-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21M8.5 21h7"/></svg></i>Karaoke</span><span><i class="marquee-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 9h12v4.5A5.5 5.5 0 0 1 10.5 19h-1A5.5 5.5 0 0 1 4 13.5V9Z"/><path d="M16 10.5h1.5a2.5 2.5 0 0 1 0 5H16M8 3.5v2.5M12 3.5v2.5"/></svg></i>Cafes and restaurants</span><span><i class="marquee-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 3h12M6 21h12"/><path d="M7.5 3v3.2a2 2 0 0 0 .6 1.4L12 12l-3.9 4.4a2 2 0 0 0-.6 1.4V21M16.5 3v3.2a2 2 0 0 1-.6 1.4L12 12l3.9 4.4a2 2 0 0 1 .6 1.4V21"/></svg></i>Anti-café</span>
             </div>
             <div class="business-marquee-group" aria-hidden="true">
-              <span>PlayStation clubs</span><span>Gaming centers</span><span>Computer clubs</span><span>Billiard halls</span><span>Lounge venues</span><span>VIP rooms</span><span>Entertainment centers</span><span>Coworking</span><span>Karaoke</span><span>Cafes and restaurants</span><span>Antikafe</span>
+              <span><i class="marquee-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6.5 8h11a4 4 0 0 1 3.9 4.8l-.7 3.4a2.3 2.3 0 0 1-4 1L15 15H9l-1.7 2.2a2.3 2.3 0 0 1-4-1l-.7-3.4A4 4 0 0 1 6.5 8Z"/><path d="M7.5 10.5v3M6 12h3M15.5 11h.01M17.5 13h.01"/></svg></i>PlayStation clubs</span><span><i class="marquee-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 15v-3a8 8 0 0 1 16 0v3"/><path d="M4 15h3v5H5.5A1.5 1.5 0 0 1 4 18.5V15ZM20 15h-3v5h1.5a1.5 1.5 0 0 0 1.5-1.5V15Z"/></svg></i>Gaming centers</span><span><i class="marquee-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg></i>Computer clubs</span><span><i class="marquee-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3.5"/></svg></i>Billiard halls</span><span><i class="marquee-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5.5 11V8a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v3"/><path d="M3 13a2 2 0 0 1 4 0v1h10v-1a2 2 0 0 1 4 0v4H3v-4Z"/><path d="M5 18v2M19 18v2"/></svg></i>Lounge venues</span><span><i class="marquee-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 8l4.5 4L12 5l4.5 7L21 8l-2 10H5L3 8Z"/><path d="M5 21h14"/></svg></i>VIP rooms</span><span><i class="marquee-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 7h18v3.5a1.5 1.5 0 0 0 0 3V17H3v-3.5a1.5 1.5 0 0 0 0-3V7Z"/><path d="M15 7v2M15 11v2M15 15v2"/></svg></i>Entertainment centers</span><span><i class="marquee-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="5" y="5" width="14" height="10" rx="1.5"/><path d="M2.5 19h19"/></svg></i>Coworking</span><span><i class="marquee-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21M8.5 21h7"/></svg></i>Karaoke</span><span><i class="marquee-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 9h12v4.5A5.5 5.5 0 0 1 10.5 19h-1A5.5 5.5 0 0 1 4 13.5V9Z"/><path d="M16 10.5h1.5a2.5 2.5 0 0 1 0 5H16M8 3.5v2.5M12 3.5v2.5"/></svg></i>Cafes and restaurants</span><span><i class="marquee-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 3h12M6 21h12"/><path d="M7.5 3v3.2a2 2 0 0 0 .6 1.4L12 12l-3.9 4.4a2 2 0 0 0-.6 1.4V21M16.5 3v3.2a2 2 0 0 1-.6 1.4L12 12l3.9 4.4a2 2 0 0 1 .6 1.4V21"/></svg></i>Anti-café</span>
             </div>
           </div>
         </div>
@@ -132,17 +149,18 @@
             <article class="feature-item reveal"><span class="icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M16 11a4 4 0 1 0-8 0v3H6v7h12v-7h-2v-3Z"/><path d="M12 17v2"/></svg></span><h3>Access and permissions</h3><p>Create appropriate access and permission levels for your team.</p></article>
           </div>
 
+          <!-- Foto: unsplash.com (Unsplash License), mənbələr assets/photos/README.md-də. Köhnə illüstrasiyalar assets/images/*.svg-də qalır. -->
           <div class="result-cards reveal">
             <article class="result-card">
-              <img src="../assets/images/less-manual-work.svg" alt="Team workflow planning" width="1200" height="800" loading="lazy">
+              <img src="../assets/photos/playstation-controller.jpg" alt="PlayStation gamepad in neon light" width="1600" height="1067" loading="lazy" decoding="async">
               <div><strong>Less manual work</strong><p>Organize daily calculations and repetitive processes.</p></div>
             </article>
             <article class="result-card">
-              <img src="../assets/images/finance.svg" alt="Business metrics dashboard" width="1200" height="800" loading="lazy">
+              <img src="../assets/photos/computer-club.jpg" alt="Computer club hall with gaming chairs and PCs" width="1600" height="1064" loading="lazy" decoding="async">
               <div><strong>More control</strong><p>Monitor your core business operations from one system.</p></div>
             </article>
             <article class="result-card">
-              <img src="../assets/images/control.svg" alt="Financial reports and calculations" width="1200" height="800" loading="lazy">
+              <img src="../assets/photos/billiard-table.jpg" alt="Green pool table in a dark hall" width="1600" height="1067" loading="lazy" decoding="async">
               <div><strong>Clearer finances</strong><p>See more clearly how revenue and expenses affect business results.</p></div>
             </article>
           </div>
@@ -160,22 +178,28 @@
               <span>Choose a panel</span>
               <select data-showcase-select aria-label="Choose a panel to view">
                 <option value="dashboard">Dashboard</option>
+                <option value="sessions">Sessions</option>
+                <option value="finance">Finance</option>
+                <!-- TODO(showcase): real skrinşot əlavə olunanda qaytarın (assets/screenshots/ + script.js → SHOWCASE)
                 <option value="orders">Orders</option>
                 <option value="inventory">Inventory</option>
-                <option value="finance">Finance</option>
                 <option value="cash">Cash desk</option>
                 <option value="shifts">Shifts</option>
                 <option value="users">Users</option>
+                -->
               </select>
             </label>
             <div class="tab-list" role="tablist" aria-label="Platform features">
               <button class="tab-button active" type="button" role="tab" aria-selected="true" data-showcase-tab="dashboard">Dashboard</button>
+              <button class="tab-button" type="button" role="tab" aria-selected="false" data-showcase-tab="sessions">Sessions</button>
+              <button class="tab-button" type="button" role="tab" aria-selected="false" data-showcase-tab="finance">Finance</button>
+              <!-- TODO(showcase): real skrinşot əlavə olunanda qaytarın (assets/screenshots/ + script.js → SHOWCASE)
               <button class="tab-button" type="button" role="tab" aria-selected="false" data-showcase-tab="orders">Orders</button>
               <button class="tab-button" type="button" role="tab" aria-selected="false" data-showcase-tab="inventory">Inventory</button>
-              <button class="tab-button" type="button" role="tab" aria-selected="false" data-showcase-tab="finance">Finance</button>
               <button class="tab-button" type="button" role="tab" aria-selected="false" data-showcase-tab="cash">Cash desk</button>
               <button class="tab-button" type="button" role="tab" aria-selected="false" data-showcase-tab="shifts">Shifts</button>
               <button class="tab-button" type="button" role="tab" aria-selected="false" data-showcase-tab="users">Users</button>
+              -->
             </div>
             <div class="showcase-panel">
               <div class="showcase-copy">
@@ -183,8 +207,10 @@
                 <p data-showcase-text>See daily sales, active operations and key metrics at a glance.</p>
               </div>
               <figure class="showcase-image">
-                <img data-showcase-image src="../assets/screenshots/employee_dashboard.png" alt="Freedom Platform dashboard screenshot" width="1120" height="700" loading="lazy">
+                <img data-showcase-image src="../assets/screenshots/employee_dashboard.webp" alt="Freedom Platform dashboard screenshot" width="1776" height="1287" loading="lazy">
+                <!-- TODO(showcase): skrinşot olmayan bölmələr üçün placeholder gizlədilib.
                 <figcaption data-showcase-placeholder>Section screenshot coming soon</figcaption>
+                -->
               </figure>
             </div>
           </div>
@@ -226,7 +252,7 @@
               <li>Explore the core management tools</li>
               <li>Review inventory and finance features</li>
             </ul>
-            <a class="btn btn-primary btn-large" href="#" data-external="demo">Open demo</a>
+            <a class="btn btn-primary btn-large" href="https://demo.freedomplatform.cc" data-external="demo">Open demo</a>
           </div>
           <div class="onboarding reveal">
             <h3>Onboarding process</h3>
@@ -282,7 +308,7 @@
           <p>One platform for business management.</p>
         </div>
         <div><h3>Platform</h3><a href="#demo">Demo</a><a href="./blog.html">Blog</a><a href="./application.html">Application</a></div>
-        <div><h3>Contact</h3><a href="#" data-external="instagram">Instagram</a><a href="#" data-external="email">E-mail</a><p>@FreedomPlatform.az</p></div>
+        <div><h3>Contact</h3><a href="https://www.instagram.com/freedomplatform.az/" target="_blank" rel="noopener" data-external="instagram">Instagram</a><a href="mailto:farid.guseinow@gmail.com" data-external="email">E-mail</a><p>@FreedomPlatform.az</p></div>
       </div>
       <div class="container footer-bottom"><span>© 2026 Freedom Platform. All rights reserved.</span><nav aria-label="Legal information"><a href="./privacy.html">Privacy Policy</a><a href="./terms.html">Terms of Use</a></nav></div>
     </footer>
