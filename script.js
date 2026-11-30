@@ -165,15 +165,71 @@ document.addEventListener('DOMContentLoaded', () => {
     return `${'../'.repeat(levelsUp)}${language}/${route}${window.location.hash}`;
   };
 
-  const createLanguageSwitcher = () => {
-    const nav = document.createElement('nav');
-    nav.className = 'language-switcher';
-    nav.setAttribute('aria-label', ACTIVE_LANGUAGE === 'ru' ? 'Выбор языка' : ACTIVE_LANGUAGE === 'en' ? 'Language selector' : 'Dil seçimi');
-    nav.innerHTML = LANGUAGES.map((language) =>
-      `<a href="${languageHref(language)}" lang="${language}" hreflang="${language}"${language === ACTIVE_LANGUAGE ? ' aria-current="page"' : ''}>${language.toUpperCase()}</a>`
-    ).join('');
-    return nav;
+  // Language dropdown with flags. Picking a language fades the page out and
+  // loads the same page in that language.
+  const FLAGS = {
+    az: '<svg viewBox="0 0 30 20" aria-hidden="true"><path fill="#00b5e2" d="M0 0h30v6.67H0z"/><path fill="#ef3340" d="M0 6.67h30v6.66H0z"/><path fill="#509e2f" d="M0 13.33h30V20H0z"/><circle cx="14" cy="10" r="2.6" fill="#fff"/><circle cx="14.7" cy="10" r="2.1" fill="#ef3340"/><path fill="#fff" d="m17.6 10 .9-.4-.4-.9.9.4.4-.9.4.9.9-.4-.4.9.9.4-.9.4.4.9-.9-.4-.4.9-.4-.9-.9.4.4-.9z"/></svg>',
+    ru: '<svg viewBox="0 0 30 20" aria-hidden="true"><path fill="#fff" d="M0 0h30v6.67H0z"/><path fill="#0039a6" d="M0 6.67h30v6.66H0z"/><path fill="#d52b1e" d="M0 13.33h30V20H0z"/></svg>',
+    en: '<svg viewBox="0 0 60 40" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><path fill="#012169" d="M0 0h60v40H0z"/><path stroke="#fff" stroke-width="8" d="m0 0 60 40M60 0 0 40"/><path stroke="#c8102e" stroke-width="3" d="m0 0 60 40M60 0 0 40"/><path stroke="#fff" stroke-width="12" d="M30 0v40M0 20h60"/><path stroke="#c8102e" stroke-width="7" d="M30 0v40M0 20h60"/></svg>'
   };
+  const LANGUAGE_NAMES = { az: 'Azərbaycanca', ru: 'Русский', en: 'English' };
+  const CHEVRON = '<svg class="lang-chevron" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>';
+  const CHECK = '<svg class="lang-check" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>';
+  const switcherLabel = ACTIVE_LANGUAGE === 'ru' ? 'Выбор языка' : ACTIVE_LANGUAGE === 'en' ? 'Language' : 'Dil seçimi';
+
+  const goTo = (href) => {
+    document.body.classList.add('page-leaving');
+    window.setTimeout(() => { window.location.href = href; }, 220);
+  };
+
+  const openSwitchers = new Set();
+  const closeSwitcher = (switcher) => {
+    switcher.classList.remove('open');
+    switcher.querySelector('.lang-current')?.setAttribute('aria-expanded', 'false');
+    openSwitchers.delete(switcher);
+  };
+
+  const createLanguageSwitcher = () => {
+    const wrap = document.createElement('div');
+    wrap.className = 'language-switcher';
+    const menuId = `lang-menu-${Math.random().toString(36).slice(2, 8)}`;
+    wrap.innerHTML = `
+      <button class="lang-current" type="button" aria-haspopup="true" aria-expanded="false" aria-controls="${menuId}" aria-label="${switcherLabel}: ${LANGUAGE_NAMES[ACTIVE_LANGUAGE]}">
+        <span class="lang-flag">${FLAGS[ACTIVE_LANGUAGE]}</span><span class="lang-code">${ACTIVE_LANGUAGE.toUpperCase()}</span>${CHEVRON}
+      </button>
+      <div class="lang-menu" id="${menuId}" role="menu">
+        ${LANGUAGES.map((language) => `<a role="menuitem" href="${languageHref(language)}" lang="${language}" hreflang="${language}"${language === ACTIVE_LANGUAGE ? ' aria-current="true"' : ''}><span class="lang-flag">${FLAGS[language]}</span><span>${LANGUAGE_NAMES[language]}</span>${language === ACTIVE_LANGUAGE ? CHECK : ''}</a>`).join('')}
+      </div>`;
+    const button = wrap.querySelector('.lang-current');
+    button.addEventListener('click', (event) => {
+      event.stopPropagation();
+      const willOpen = !wrap.classList.contains('open');
+      openSwitchers.forEach(closeSwitcher);
+      if (willOpen) {
+        wrap.classList.add('open');
+        button.setAttribute('aria-expanded', 'true');
+        openSwitchers.add(wrap);
+      }
+    });
+    wrap.querySelectorAll('.lang-menu a').forEach((link) => {
+      link.addEventListener('click', (event) => {
+        event.preventDefault();
+        closeSwitcher(wrap);
+        if (link.getAttribute('aria-current') === 'true') return;
+        goTo(link.href);
+      });
+    });
+    return wrap;
+  };
+
+  document.addEventListener('click', (event) => {
+    openSwitchers.forEach((switcher) => { if (!switcher.contains(event.target)) closeSwitcher(switcher); });
+  });
+  document.addEventListener('keydown', (event) => {
+    if (event.key === 'Escape') openSwitchers.forEach(closeSwitcher);
+  });
+  // Coming back via the browser's back button restores the page from cache: undo the fade.
+  window.addEventListener('pageshow', () => document.body.classList.remove('page-leaving'));
 
   const headerActions = header?.querySelector('.header-actions');
   const mobileLanguagePanel = header?.querySelector('[data-mobile-panel]');
@@ -357,7 +413,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
       imageBox.classList.add('fading');
       window.setTimeout(() => {
-        title.textContent = translateDynamic(data.title);
+        if (title) title.textContent = translateDynamic(data.title);
         text.textContent = translateDynamic(data.text);
         image.alt = `${translateDynamic(data.title)} — Freedom Platform`;
         imageBox.classList.remove('is-missing');
