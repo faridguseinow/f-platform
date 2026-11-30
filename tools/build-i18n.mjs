@@ -11,6 +11,7 @@ const sourceFiles = [
   'index.html',
   'blog.html',
   'application.html',
+  'pricing.html',
   'privacy.html',
   'terms.html',
   'blog/playstation-klub-idareetmesi.html',

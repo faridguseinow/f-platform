@@ -64,6 +64,27 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://freedomplatform.cc/az/application.html"/>
   </url>
   <url>
+    <loc>https://freedomplatform.cc/az/pricing.html</loc>
+    <xhtml:link rel="alternate" hreflang="az" href="https://freedomplatform.cc/az/pricing.html"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://freedomplatform.cc/ru/pricing.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://freedomplatform.cc/en/pricing.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://freedomplatform.cc/az/pricing.html"/>
+  </url>
+  <url>
+    <loc>https://freedomplatform.cc/ru/pricing.html</loc>
+    <xhtml:link rel="alternate" hreflang="az" href="https://freedomplatform.cc/az/pricing.html"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://freedomplatform.cc/ru/pricing.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://freedomplatform.cc/en/pricing.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://freedomplatform.cc/az/pricing.html"/>
+  </url>
+  <url>
+    <loc>https://freedomplatform.cc/en/pricing.html</loc>
+    <xhtml:link rel="alternate" hreflang="az" href="https://freedomplatform.cc/az/pricing.html"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://freedomplatform.cc/ru/pricing.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://freedomplatform.cc/en/pricing.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://freedomplatform.cc/az/pricing.html"/>
+  </url>
+  <url>
     <loc>https://freedomplatform.cc/az/privacy.html</loc>
     <xhtml:link rel="alternate" hreflang="az" href="https://freedomplatform.cc/az/privacy.html"/>
     <xhtml:link rel="alternate" hreflang="ru" href="https://freedomplatform.cc/ru/privacy.html"/>

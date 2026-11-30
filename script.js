@@ -429,6 +429,32 @@ document.addEventListener('DOMContentLoaded', () => {
   });
 
   // ========================================
+  // PRICING: monthly / yearly toggle
+  // ========================================
+  document.querySelectorAll('[data-billing]').forEach((section) => {
+    const options = section.querySelectorAll('[data-billing-option]');
+    const setBilling = (period) => {
+      section.dataset.billing = period;
+      options.forEach((option) => {
+        const active = option.dataset.billingOption === period;
+        option.classList.toggle('active', active);
+        option.setAttribute('aria-pressed', String(active));
+      });
+      section.querySelectorAll('.plan-amount').forEach((amount) => {
+        amount.textContent = amount.dataset[period];
+      });
+    };
+    options.forEach((option) => option.addEventListener('click', () => setBilling(option.dataset.billingOption)));
+  });
+
+  // Application form: remember which plan the visitor came from (application.html#plan-business)
+  const planField = document.querySelector('[data-plan-field]');
+  const planMatch = window.location.hash.match(/^#plan-(start|business|premium)$/);
+  if (planField && planMatch) {
+    planField.value = planMatch[1].charAt(0).toUpperCase() + planMatch[1].slice(1);
+  }
+
+  // ========================================
   // FAQ
   // ========================================
   document.querySelectorAll('.faq-item button').forEach((button) => {
