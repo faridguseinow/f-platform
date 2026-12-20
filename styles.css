@@ -1987,13 +1987,14 @@ h3,
    ======================================== */
 .lang-current {
   border: 0;
-  background: #f2f4f6;
+  background: transparent;
 }
 
 .lang-current:hover,
 .language-switcher.open .lang-current {
-  background: #e9f5ef;
+  background: transparent;
   box-shadow: none;
+  color: #009454;
 }
 
 .lang-menu,
